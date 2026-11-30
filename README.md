@@ -28,11 +28,17 @@ single-polarity acquisitions and polarity-switching acquisitions are supported.
 
 ## Run the workflow
 
+Run the pipeline directly from GitHub. Nextflow downloads the workflow and
+runs it where you launch the command, using the dataset paths you supply.
+
 ```bash
-nextflow run . -profile local \
+nextflow run wilsontom/nf-binner -profile local \
   --input '/data/study-a,/data/study-b' \
   -output-dir /data/fie-results
 ```
+
+Use `-r` followed by a Git tag or commit SHA to reproduce a specific version.
+From a local checkout, replace `wilsontom/nf-binner` with `.`.
 
 The workflow reads files directly inside each input directory. Directory
 basenames must be distinct because they name the published result directories.
@@ -53,7 +59,7 @@ whose settings or sample sets differ.
 For a single dataset with sample metadata and a known infusion window, run:
 
 ```bash
-nextflow run . --input /data/study-a \
+nextflow run wilsontom/nf-binner --input /data/study-a \
   --sample_info /data/samples.csv --class_column class --scans 5:13
 ```
 
@@ -74,7 +80,7 @@ settings as needed. The profile also accepts `--apptainer_cache_dir` and
 `--apptainer_run_options`.
 
 ```bash
-nextflow run . -profile hpc \
+nextflow run wilsontom/nf-binner -profile hpc \
   --apptainer_image /shared/containers/binner.sif \
   --input /shared/data/study-a --cpus 4 \
   -output-dir /shared/results/fie
