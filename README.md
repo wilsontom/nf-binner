@@ -86,6 +86,20 @@ nextflow run wilsontom/nf-binner -profile hpc \
   -output-dir /shared/results/fie
 ```
 
+If a task cannot load binneR, check the failed task's `.command.run` for the
+`apptainer exec` line and confirm it uses the intended image. Test the package
+with the same R startup mode and home mount setting used by the task.
+
+```bash
+env -i PATH="$PATH" apptainer exec --no-home --pid /shared/containers/binner.sif \
+  Rscript -e 'print(R.home()); print(.libPaths()); loadNamespace("binneR")'
+```
+
+The workflow uses normal R startup so that the image can configure its library
+paths through `Renviron.site` or `Rprofile.site`. If a custom library is still
+outside the search path, pass its path inside the image with
+`--apptainer_run_options '--env R_LIBS_USER=/path/to/R/library'`.
+
 ## Results
 
 One directory per dataset contains the following files.

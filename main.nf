@@ -16,7 +16,7 @@ process RUN_BINNER {
 
     script:
     """
-    Rscript --vanilla "${processor}" "${task.cpus}"
+    Rscript "${processor}" "${task.cpus}"
     """
 }
 

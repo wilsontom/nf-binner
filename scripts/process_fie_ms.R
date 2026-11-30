@@ -1,6 +1,15 @@
-if (!requireNamespace("binneR", quietly = TRUE)) {
-  stop("Install binneR and its dependencies in the task's R environment.", call. = FALSE)
-}
+tryCatch(
+  loadNamespace("binneR"),
+  error = function(error) {
+    stop(
+      "Could not load binneR in the task's R environment.\n",
+      "R home: ", R.home(), "\n",
+      "R library paths: ", paste(.libPaths(), collapse = ", "), "\n",
+      conditionMessage(error),
+      call. = FALSE
+    )
+  }
+)
 
 cpus <- as.integer(commandArgs(trailingOnly = TRUE)[[1]])
 if (cpus > 1L) {
