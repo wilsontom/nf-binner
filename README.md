@@ -55,7 +55,7 @@ whose settings or sample sets differ.
 | `--sample_info` | Generated | Optional CSV for a single input directory. |
 | `--class_column` | `none` | Column in the sample CSV to pass to binneR for class-aware accurate-mass processing. |
 | `--cpus` | `1` | Cores per dataset. Values above 1 use forked R workers. |
-| `--memory` | Unset | Memory requested per dataset task, for example `'32 GB'`. |
+| `--memory` | Unset | Memory requested per dataset task in GB. For example, `--memory 32` requests 32 GB. |
 
 For a single dataset with sample metadata and a known infusion window, run:
 
@@ -83,7 +83,7 @@ settings as needed. The profile also accepts `--apptainer_cache_dir` and
 ```bash
 nextflow run wilsontom/nf-binner -profile hpc \
   --apptainer_image /shared/containers/binner.sif \
-  --input /shared/data/study-a --cpus 4 --memory '32 GB' \
+  --input /shared/data/study-a --cpus 4 --memory 32 \
   -output-dir /shared/results/fie
 ```
 
