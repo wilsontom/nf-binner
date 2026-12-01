@@ -1,12 +1,10 @@
 # nf-binner
 
+[![CI](https://github.com/wilsontom/nf-binner/actions/workflows/ci.yml/badge.svg)](https://github.com/wilsontom/nf-binner/actions/workflows/ci.yml) [![Nextflow](https://img.shields.io/badge/nextflow-26.04.0-23aa62.svg)](https://www.nextflow.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A Nextflow workflow for spectral binning of flow infusion electrospray mass
 spectrometry (FIE-MS) data with [binneR](https://github.com/aberHRML/binneR).
-The workflow follows the dataset-directory input and execution profiles of
-[nf-process-lcms](https://github.com/wilsontom/nf-process-lcms).
-
-Each dataset runs in one task so that binneR can derive accurate m/z features
-across its samples. Nextflow can process independent datasets concurrently.
 
 ## Requirements
 
@@ -19,7 +17,6 @@ install.packages(c("BiocManager", "remotes"), repos = "https://cloud.r-project.o
 BiocManager::install("mzR")
 remotes::install_github("aberHRML/binneR@v2.6.4", upgrade = "never")
 ```
-
 Supply centroided MS1 spectra in mzML or mzXML format. The workflow also accepts
 gzip-compressed files in either format. Convert and centroid vendor files first.
 Use a directory for each set of samples with comparable acquisition settings and
@@ -89,23 +86,6 @@ nextflow run wilsontom/nf-binner -profile hpc \
 
 To use an Apptainer SIF stored in GitHub Container Registry via ORAS, replace
 the image argument above with `--apptainer_image 'oras://ghcr.io/OWNER/IMAGE:TAG'`.
-For a private image, first run
-`apptainer registry login --username YOUR_GITHUB_USER docker://ghcr.io` and
-enter a classic GitHub personal access token with `read:packages`.
-
-If a task cannot load binneR, check the failed task's `.command.run` for the
-`apptainer exec` line and confirm it uses the intended image. Test the package
-with the same R startup mode and home mount setting used by the task.
-
-```bash
-env -i PATH="$PATH" apptainer exec --no-home --pid /shared/containers/binner.sif \
-  Rscript -e 'print(R.home()); print(.libPaths()); loadNamespace("binneR")'
-```
-
-The workflow uses normal R startup so that the image can configure its library
-paths through `Renviron.site` or `Rprofile.site`. If a custom library is still
-outside the search path, pass its path inside the image with
-`--apptainer_run_options '--env R_LIBS_USER=/path/to/R/library'`.
 
 ## Results
 
@@ -116,8 +96,3 @@ One directory per dataset contains the following files.
 | `binned_intensities.csv` | One row per sample in processing order, with both polarities in the same matrix. Feature names begin with `n` for negative or `p` for positive. An `NA` means the sample had no retained features for that polarity. |
 | `binanalysis.rds` | Complete binneR result, including accurate masses, bin metrics, sample metadata, and scan indices. Load it with `readRDS()` in an R environment with binneR installed. Input paths refer to staged task files. |
 
-## Smoke test
-
-Run `bash testing/run_smoke_test.sh` with Nextflow and binneR installed. It
-uses the dual-polarity mzML fixture bundled with binneR and checks the published
-intensity matrix, scan selection, and sample metadata.
