@@ -31,12 +31,12 @@ workflow {
     if (params.memory != null) {
         def memory
         try {
-            memory = nextflow.util.MemoryUnit.of(params.memory.toString())
+            memory = nextflow.util.MemoryUnit.of("${params.memory} GB".toString())
         } catch (IllegalArgumentException ignored) {
-            error "--memory must be a positive memory size such as '32 GB'."
+            error '--memory must be a positive number in GB, for example 32.'
         }
         if (memory.toBytes() <= 0) {
-            error "--memory must be a positive memory size such as '32 GB'."
+            error '--memory must be a positive number in GB, for example 32.'
         }
     }
     if (workflow.profile.tokenize(',').contains('hpc') && !params.apptainer_image) {
