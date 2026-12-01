@@ -22,7 +22,7 @@ NXF_OFFLINE=true nextflow run "$project_dir" -profile local -ansi-log false \
 NXF_OFFLINE=true nextflow run "$project_dir" -profile local -ansi-log false \
   -c trace.config -with-trace manual-trace.tsv \
   --input "$test_dir/dual polarity" --sample_info "$test_dir/sample info.csv" \
-  --scans 5:13 --class_column class --bin_dp 3 --memory '512 MB' \
+  --scans 5:13 --class_column class --bin_dp 3 --memory 0.5 \
   -output-dir "$test_dir/manual"
 
 Rscript --vanilla - <<'RSCRIPT'
