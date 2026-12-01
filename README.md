@@ -1,5 +1,8 @@
 # nf-binner
 
+[![CI](https://github.com/wilsontom/nf-binner/actions/workflows/ci.yml/badge.svg)](https://github.com/wilsontom/nf-binner/actions/workflows/ci.yml) [![Nextflow](https://img.shields.io/badge/nextflow-26.04.0-23aa62.svg)](https://www.nextflow.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A Nextflow workflow for spectral binning of flow infusion electrospray mass
 spectrometry (FIE-MS) data with [binneR](https://github.com/aberHRML/binneR).
 The workflow follows the dataset-directory input and execution profiles of
