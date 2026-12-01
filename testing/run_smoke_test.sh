@@ -16,13 +16,18 @@ cp "$fixture" "$test_dir/second/sample C.mzML.gz"
 printf 'fileName,class,name\nsample B.mzML,QC,007\nsample A.mzML.gz,Sample,008\n' > "$test_dir/sample info.csv"
 
 cd "$test_dir"
+printf "trace.fields = 'memory'\n" > trace.config
 NXF_OFFLINE=true nextflow run "$project_dir" -profile local -ansi-log false \
   --input "$test_dir/dual polarity,$test_dir/second" -output-dir "$test_dir/auto"
 NXF_OFFLINE=true nextflow run "$project_dir" -profile local -ansi-log false \
+  -c trace.config -with-trace manual-trace.tsv \
   --input "$test_dir/dual polarity" --sample_info "$test_dir/sample info.csv" \
-  --scans 5:13 --class_column class --bin_dp 3 -output-dir "$test_dir/manual"
+  --scans 5:13 --class_column class --bin_dp 3 --memory '512 MB' \
+  -output-dir "$test_dir/manual"
 
 Rscript --vanilla - <<'RSCRIPT'
+stopifnot(identical(read.delim("manual-trace.tsv")$memory, "512 MB"))
+
 check_dataset <- function(directory, files, scans) {
   stopifnot(identical(list.files(directory), c("binanalysis.rds", "binned_intensities.csv")))
   result <- readRDS(file.path(directory, "binanalysis.rds"))

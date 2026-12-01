@@ -28,6 +28,17 @@ workflow {
     if (!(params.cpus.toString() ==~ /[1-9][0-9]*/) || !params.cpus.toString().isInteger()) {
         error '--cpus must be a positive integer.'
     }
+    if (params.memory != null) {
+        def memory
+        try {
+            memory = nextflow.util.MemoryUnit.of(params.memory.toString())
+        } catch (IllegalArgumentException ignored) {
+            error "--memory must be a positive memory size such as '32 GB'."
+        }
+        if (memory.toBytes() <= 0) {
+            error "--memory must be a positive memory size such as '32 GB'."
+        }
+    }
     if (workflow.profile.tokenize(',').contains('hpc') && !params.apptainer_image) {
         error 'Set --apptainer_image to an image containing R and binneR when using -profile hpc.'
     }
