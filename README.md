@@ -87,6 +87,12 @@ nextflow run wilsontom/nf-binner -profile hpc \
   -output-dir /shared/results/fie
 ```
 
+To use an Apptainer SIF stored in GitHub Container Registry via ORAS, replace
+the image argument above with `--apptainer_image 'oras://ghcr.io/OWNER/IMAGE:TAG'`.
+For a private image, first run
+`apptainer registry login --username YOUR_GITHUB_USER docker://ghcr.io` and
+enter a classic GitHub personal access token with `read:packages`.
+
 If a task cannot load binneR, check the failed task's `.command.run` for the
 `apptainer exec` line and confirm it uses the intended image. Test the package
 with the same R startup mode and home mount setting used by the task.
